@@ -1,5 +1,7 @@
 # SMB Underwriting Challenge - Participant Instructions
 
+> ## SUBMISSION LINKS: [`Links Sheet`](submission-links.pdf)
+>
 > ## STEP 0 (REQUIRED, DO THIS FIRST): Register your team
 >
 > **Register here as early as possible: [Form Link](https://forms.gle/9VPr8e7KNkZyDBUR6)
@@ -49,6 +51,7 @@ for every applicant.
 
 - **Rows:** one per applicant in `validation.csv` + `test.csv` (13,306 total).
 - **Columns:**
+
   | column | meaning |
   |---|---|
   | `applicant_id` | matches the dataset |
@@ -56,6 +59,7 @@ for every applicant.
   | `predicted_pd` | your PD point estimate in `[0, 1]` - **required for everyone, including declines** |
   | `pd_lower_90` | lower bound of your 90% interval on `predicted_pd` |
   | `pd_upper_90` | upper bound of your 90% interval |
+
 - **Rule:** `pd_lower_90 <= predicted_pd <= pd_upper_90` on every row.
 
 ### B - `submission_B_trajectory.csv` (the default-timing forecast)
@@ -71,12 +75,14 @@ defaulted **by day `7a`**.
 - **Rows:** the full 13 x 13 = **169** grid. Use `dataset/submission_B_template.csv`:
   overwrite the three prediction columns; do not change the grid itself.
 - **Columns:**
+
   | column | meaning |
   |---|---|
   | `cohort_week` | origination cohort 1-13 (from `cohort_week_definitions.csv`) |
   | `loan_age_weeks` | loan age 1-13 weeks after origination |
   | `cumulative_default_rate` | predicted cumulative default fraction by day `7a`, in `[0, 1]` |
   | `cdr_lower_90` / `cdr_upper_90` | your 90% interval bounds |
+
 - **Rules:** `cdr_lower_90 <= cumulative_default_rate <= cdr_upper_90`, and within
   each cohort the `cumulative_default_rate` must be **non-decreasing as age
   increases** (cumulative rates can only go up).
@@ -92,11 +98,13 @@ intervention**, holding everything else fixed - i.e. `do(feature = value)`.
 
 - **Rows:** one per `query_id` in `intervention_queries.csv`.
 - **Columns:**
+
   | column | meaning |
   |---|---|
   | `query_id` | matches the queries file |
   | `predicted_pd_cf` | your post-intervention PD in `[0, 1]` |
   | `pd_cf_lower_90` / `pd_cf_upper_90` | your 90% interval bounds |
+
 - **Rule:** `pd_cf_lower_90 <= predicted_pd_cf <= pd_cf_upper_90`.
 
 ### D - `submission_D_writeup.pdf` (the technical writeup)
@@ -139,10 +147,12 @@ We deliberately do not publish the exact scoring weights or formulas.
    `submission_B_template.csv` for B and `submission_D_writeup_template.md` for D.
 4. **Put all four files flat in one folder** (no subfolders).
 5. **Validate** until it prints `PASS`:
+
    ```bash
    pip install -r requirements.txt
    python validate_submission.py path/to/your_submission_folder
    ```
+
 6. **Upload** the four files to your team's private link from the email. Done.
 
 ## Hard requirements (read this)
